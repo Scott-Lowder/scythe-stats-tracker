@@ -1,0 +1,1 @@
+"""Scythe Stats Tracker API."""
