@@ -56,20 +56,53 @@ export interface GameListItem {
   winner_score: number | null
 }
 
-export interface FactionStats {
+export interface ComponentAverages {
+  avg_score: number | null
+  avg_coins: number | null
+  avg_stars: number | null
+  avg_popularity: number | null
+  avg_territories: number | null
+  avg_resources: number | null
+  avg_structure_bonus: number | null
+}
+
+export interface MatStats extends ComponentAverages {
+  player_mat: PlayerMat | null
+  games_played: number
+  wins: number
+  win_rate: number
+}
+
+export interface FactionStats extends ComponentAverages {
   faction: Faction
   games_played: number
   wins: number
   win_rate: number
-  avg_score: number | null
+  by_mat: MatStats[]
+}
+
+export interface CommunityStatsFilters {
+  min_player_count: number | null
+  max_player_count: number | null
+  faction: string | null
+  player_mat: string | null
 }
 
 export interface CommunityStats {
   total_games: number
   total_player_results: number
   avg_score_overall: number | null
+  filters?: CommunityStatsFilters | null
   by_faction: FactionStats[]
 }
+
+export type FactionSortKey =
+  | 'win_rate'
+  | 'avg_score'
+  | 'games_played'
+  | 'avg_territories'
+  | 'avg_popularity'
+  | 'name'
 
 export interface PlayerResultCreate {
   seat: number
@@ -119,4 +152,14 @@ export const FACTION_LABELS: Record<Faction, string> = {
   polania: 'Polania',
   albion: 'Albion',
   togawa: 'Togawa',
+}
+
+export const PLAYER_MAT_LABELS: Record<PlayerMat, string> = {
+  industrial: 'Industrial',
+  engineering: 'Engineering',
+  patriotic: 'Patriotic',
+  mechanical: 'Mechanical',
+  agricultural: 'Agricultural',
+  militant: 'Militant',
+  innovative: 'Innovative',
 }

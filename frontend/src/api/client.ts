@@ -33,8 +33,29 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>
 }
 
-export function fetchCommunityStats(): Promise<CommunityStats> {
-  return request<CommunityStats>('/games/stats/community')
+export interface CommunityStatsQuery {
+  min_player_count?: number | null
+  max_player_count?: number | null
+  faction?: string | null
+  player_mat?: string | null
+}
+
+export function fetchCommunityStats(query: CommunityStatsQuery = {}): Promise<CommunityStats> {
+  const params = new URLSearchParams()
+  if (query.min_player_count != null) {
+    params.set('min_player_count', String(query.min_player_count))
+  }
+  if (query.max_player_count != null) {
+    params.set('max_player_count', String(query.max_player_count))
+  }
+  if (query.faction) {
+    params.set('faction', query.faction)
+  }
+  if (query.player_mat) {
+    params.set('player_mat', query.player_mat)
+  }
+  const qs = params.toString()
+  return request<CommunityStats>(`/games/stats/community${qs ? `?${qs}` : ''}`)
 }
 
 export function fetchGames(): Promise<GameListItem[]> {

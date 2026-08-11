@@ -79,16 +79,40 @@ class GameListItem(BaseModel):
     winner_score: int | None = None
 
 
-class FactionStats(BaseModel):
+class ComponentAverages(BaseModel):
+    """Mean score components across a set of player results."""
+
+    avg_score: float | None = None
+    avg_coins: float | None = None
+    avg_stars: float | None = None
+    avg_popularity: float | None = None
+    avg_territories: float | None = None
+    avg_resources: float | None = None
+    avg_structure_bonus: float | None = None
+
+
+class MatStats(ComponentAverages):
+    """Stats for one player mat within a faction (or overall)."""
+
+    # None means "mat not recorded" for that player result
+    player_mat: PlayerMat | None = None
+    games_played: int
+    wins: int
+    win_rate: float
+
+
+class FactionStats(ComponentAverages):
     faction: Faction
     games_played: int
     wins: int
     win_rate: float
-    avg_score: float | None
+    by_mat: list[MatStats] = Field(default_factory=list)
 
 
 class CommunityStats(BaseModel):
     total_games: int
     total_player_results: int
     avg_score_overall: float | None
+    # Echo of filters applied (helps the UI stay honest)
+    filters: dict[str, int | str | None] | None = None
     by_faction: list[FactionStats]

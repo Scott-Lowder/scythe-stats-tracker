@@ -11,7 +11,7 @@ Scaffold ready:
 - React + TypeScript frontend (Vite)
 - FastAPI backend + SQLite
 - Manual game submit → store → community dashboard
-- Placeholder scoring formula (replace with real Scythe rules next)
+- End-game scoring: stars/territories/resource pairs × popularity-band values + coins
 
 ## Stack
 
@@ -74,15 +74,27 @@ npm run dev
 3. Dashboard should show game count, faction rows, and recent games.
 4. Open a game detail page and confirm stored components + totals.
 
-## Scoring (placeholder)
+## Scoring
 
-Current formula in `backend/app/services/scoring.py`:
+Implemented in `backend/app/services/scoring.py`:
 
 ```text
-total = coins + territories + (resources // 2) + structure_bonus
+total = (stars × star_value)
+      + (territories × territory_value)
+      + ((resources // 2) × resource_pair_value)
+      + coins
 ```
 
-Stars and popularity are stored but **not** applied correctly yet. Real Scythe scoring uses popularity bands that change territory/resource values, plus the structure bonus tile, etc. We will lock this with correct rules before trusting community stats.
+Values come from the popularity track band:
+
+| Popularity | Per star | Per territory | Per 2 resources |
+|------------|----------|---------------|-----------------|
+| 0–6        | 3        | 2             | 1               |
+| 7–12       | 4        | 3             | 2               |
+| 13–18      | 5        | 4             | 3               |
+
+- **Structure bonus** is stored for later but **not** included in the total.
+- Existing games keep the total stored at submit time; re-submit to recompute under a new formula.
 
 ## Planned features
 

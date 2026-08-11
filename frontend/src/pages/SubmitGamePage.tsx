@@ -82,8 +82,9 @@ export function SubmitGamePage() {
         <div>
           <h1>Submit a game</h1>
           <p className="muted">
-            Manual entry for now. Photo upload + CV review comes later. Totals use a{' '}
-            <strong>placeholder</strong> formula until we lock real Scythe scoring.
+            Manual entry for now. Photo upload + CV review comes later. Total = stars, territories,
+            and resource pairs each multiplied by their popularity-band value (0–6 / 7–12 / 13–18),
+            plus coins.
           </p>
         </div>
       </header>
