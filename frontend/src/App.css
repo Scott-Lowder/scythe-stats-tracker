@@ -43,7 +43,7 @@
 }
 
 .main {
-  width: min(1100px, 100%);
+  width: min(1200px, 100%);
   margin: 0 auto;
   padding: 1.5rem;
 }
@@ -267,4 +267,127 @@ tr:last-child td {
   color: #f0c8c0;
   border-radius: 10px;
   padding: 0.85rem 1rem;
+}
+
+.stack.tight {
+  gap: 0.75rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.section-header h2 {
+  margin: 0;
+}
+
+.button.small {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.85rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-end;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: #181b14;
+}
+
+.field.compact {
+  min-width: 9.5rem;
+}
+
+.field.compact select {
+  font: inherit;
+  color: #f0efe9;
+  background: #0f120e;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 0.4rem 0.5rem;
+}
+
+.check-field {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding-bottom: 0.35rem;
+  user-select: none;
+}
+
+.check-field input {
+  accent-color: var(--accent);
+}
+
+.tiny {
+  font-size: 0.8rem;
+}
+
+.stats-table-wrap {
+  overflow-x: auto;
+}
+
+.stats-table {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+
+.stats-table th {
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  background: #1a1e16;
+  z-index: 1;
+}
+
+.stats-table td {
+  white-space: nowrap;
+}
+
+.col-expand {
+  width: 1.75rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.expand-caret {
+  display: inline-block;
+  width: 1rem;
+  font-size: 0.75rem;
+}
+
+.faction-row:hover {
+  background: #23281c;
+}
+
+.faction-row.is-open {
+  background: #22271b;
+}
+
+.faction-row.is-empty {
+  opacity: 0.65;
+}
+
+.mat-row {
+  background: #151811;
+}
+
+.mat-row td {
+  color: #c8cbbf;
+  border-bottom-color: #262b20;
+}
+
+.mat-label {
+  padding-left: 1.25rem !important;
+  color: var(--accent) !important;
+  font-weight: 500;
 }

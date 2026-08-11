@@ -1,33 +1,47 @@
-"""Scythe end-game scoring.
+"""Scythe end-game scoring (project formula + popularity tiers).
 
-IMPORTANT: This is a *placeholder* formula until we confirm real rules with you.
+    total = (stars × star_value)
+          + (territories × territory_value)
+          + ((resources // 2) × resource_pair_value)
+          + coins
 
-Real Scythe scoring (high level, from memory — VERIFY):
-- Popularity track has three bands that change how territories and resources score.
-- Coins are worth 1 each.
-- Stars: completing objectives places stars; they do NOT have a separate point value
-  beyond enabling end of game / presence on board — actually wait: stars themselves
-  are not points; objectives matter for ending the game. Popularity/territory/resources/coins are.
-- Structure bonus tile gives points based on structures in a pattern.
+Star / territory / resource-pair values come from the popularity track band:
 
-Placeholder used for scaffold (clearly wrong, replace soon):
-    total = coins + territories + (resources // 2) + structure_bonus
+| Popularity | Per star | Per territory | Per 2 resources |
+|------------|----------|---------------|-----------------|
+| 0–6        | 3        | 2             | 1               |
+| 7–12       | 4        | 3             | 2               |
+| 13–18      | 5        | 4             | 3               |
 
-We still store stars & popularity so the review UI and CV can populate them.
+Notes:
+- ``structure_bonus`` is still stored on player results but is **not** in this total.
+- Popularity outside 0–18 is clamped so bad form/CV input still scores cleanly.
 """
+
+from __future__ import annotations
 
 from app.schemas.game import PlayerResultCreate
 
 
+def popularity_band_values(popularity: int) -> tuple[int, int, int]:
+    """Return (per_star, per_territory, per_two_resources) for a popularity value."""
+    p = max(0, min(int(popularity), 18))
+    if p <= 6:
+        return 3, 2, 1
+    if p <= 12:
+        return 4, 3, 2
+    return 5, 4, 3
+
+
 def compute_player_score(player: PlayerResultCreate) -> int:
-    """Compute one player's total. Replace with real Scythe formula."""
-    # TODO(scoring): implement popularity-band multipliers for territories & resources
-    # TODO(scoring): confirm whether structure_bonus is separate or part of board end scoring
+    """Compute one player's total from stored components."""
+    star_v, terr_v, res_v = popularity_band_values(player.popularity)
+    resource_pairs = player.resources // 2
     return (
-        player.coins
-        + player.territories
-        + (player.resources // 2)
-        + player.structure_bonus
+        player.stars * star_v
+        + player.territories * terr_v
+        + resource_pairs * res_v
+        + player.coins
     )
 
 
